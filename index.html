@@ -2,580 +2,172 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>S ONE BARBERSHOP - From Ordinary to Extraordinary</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Google -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <title>Booking - S ONE Barbershop</title>
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #FAFAFA;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #121212;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
     }
-    .accent-color { color: #FFCF40; }
-    .bg-accent { background-color: #FFCF40; }
-    .border-accent { border-color: #FFCF40; }
+    .card {
+      background-color: #1e1e1e;
+      padding: 25px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      border: 1px solid #333;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      color: #d4af37;
+      letter-spacing: 1px;
+    }
+    p.subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #ddd;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background-color: #2a2a2a;
+      color: #fff;
+      box-sizing: border-box;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #d4af37;
+      color: #121212;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #666;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 6px;
+      display: none;
+    }
+    .success { background: #1b4332; color: #95d5b2; display: block; }
+    .error { background: #5a1818; color: #ffb3b3; display: block; }
   </style>
 </head>
-<body class="max-w-md mx-auto min-h-screen shadow-lg bg-white relative pb-32">
+<body>
 
-  <!-- HERO SECTION WITH BACKGROUND -->
-  <div class="relative h-64 flex flex-col justify-center items-center text-center px-4 bg-cover bg-center" 
-       style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.75)), url('https://upld.zone.id/uploads/vxir5xiq/c675e2cd-0a01-4e9d-81cb-c47aee8189d8.webp');">
-    <img src="https://upld.zone.id/uploads/vxir5xiq/img-0049.webp" alt="S ONE Logo" class="w-24 h-24 rounded-full border-4 border-[#FFCF40] mb-3 object-cover shadow-lg">
-    <h1 class="text-2xl font-extrabold text-white tracking-wider">S ONE BARBERSHOP</h1>
-    <p class="text-xs text-[#FFCF40] italic font-semibold mt-1">“From Ordinary to Extraordinary”</p>
-  </div>
+<div class="card">
+  <h2>S ONE BARBERSHOP</h2>
+  <p class="subtitle">Booking Online • Buka 12:00 – 22:00 WITA</p>
 
-  <!-- NOTIFICATION & TERMS -->
-  <div class="p-4 bg-amber-50 border-y border-amber-200 text-xs text-amber-800 space-y-1">
-    <p class="font-bold">⚠️ Ketentuan Booking S ONE:</p>
-    <ul class="list-disc list-inside space-y-1">
-      <li>Pemesanan minimal 1 jam sebelum jam kedatangan.</li>
-      <li>Toleransi keterlambatan maksimal 15 menit, lewat dari itu slot dianggap batal.</li>
-      <li>Booking hanya berlaku untuk 1 orang per slot.</li>
-      <li>Pelanggan yang datang awal/terlambat harap bersedia antre jika capster masih melayani pelanggan lain.</li>
-    </ul>
-  </div>
+  <form id="bookingForm">
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama" required placeholder="Contoh: Budi">
 
-  <!-- LIVE SCHEDULE BOARD (TODAY) -->
-  <div class="p-5">
-    <h2 class="text-sm font-extrabold text-gray-800 tracking-wide uppercase mb-3 flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
-      Jadwal Booking Hari Ini
-    </h2>
-    <div id="schedule-today" class="bg-gray-50 border border-gray-100 rounded-2xl p-4 text-xs text-gray-500 text-center">
-      Mengambil data jadwal hari ini...
-    </div>
-  </div>
+    <label>Nomor WhatsApp</label>
+    <input type="tel" id="wa" required placeholder="Contoh: 081234567890">
 
-  <hr class="border-gray-100 my-2 mx-5">
+    <label>Pilih Capster</label>
+    <select id="capster" required>
+      <option value="Chandra">Chandra (Haircut - Rp50.000)</option>
+      <option value="Vanusa">Vanusa (Haircut - Rp40.000)</option>
+      <option value="Rendi">Rendi (Haircut - Rp40.000)</option>
+      <option value="Arofi">Arofi (Haircut - Rp30.000)</option>
+    </select>
 
-  <!-- STEP 1: PILIH TUKANG CUKUR (BARBER) -->
-  <div class="p-5">
-    <h2 class="text-sm font-extrabold text-gray-800 tracking-wide uppercase mb-4">1. Pilih Barber & Layanan</h2>
-    <div class="grid grid-cols-3 gap-3" id="barber-selection">
-      <!-- Barber 1 -->
-      <button onclick="selectBarber('Chandra')" id="btn-Chandra" class="barber-card flex flex-col items-center p-3 border-2 border-gray-100 rounded-2xl bg-white hover:border-[#FFCF40] transition duration-200">
-        <img src="https://upld.zone.id/uploads/vxir5xiq/img-7154.webp" alt="Chandra" class="w-16 h-16 rounded-full object-cover border-2 border-gray-100 mb-2">
-        <span class="text-xs font-bold text-gray-800 text-center">Chandra</span>
-        <span class="text-[9px] text-gray-400 mt-0.5">Barber Man</span>
-      </button>
-      <!-- Barber 2 -->
-      <button onclick="selectBarber('Vanusa')" id="btn-Vanusa" class="barber-card flex flex-col items-center p-3 border-2 border-gray-100 rounded-2xl bg-white hover:border-[#FFCF40] transition duration-200">
-        <img src="https://upld.zone.id/uploads/vxir5xiq/img-7152.webp" alt="Vanusa" class="w-16 h-16 rounded-full object-cover border-2 border-gray-100 mb-2">
-        <span class="text-xs font-bold text-gray-800 text-center">Vanusa</span>
-        <span class="text-[9px] text-gray-400 mt-0.5">Lady Barber</span>
-      </button>
-      <!-- Barber 3 -->
-      <button onclick="selectBarber('Rendi')" id="btn-Rendi" class="barber-card flex flex-col items-center p-3 border-2 border-gray-100 rounded-2xl bg-white hover:border-[#FFCF40] transition duration-200">
-        <img src="https://upld.zone.id/uploads/vxir5xiq/img-7153.webp" alt="Rendi" class="w-16 h-16 rounded-full object-cover border-2 border-gray-100 mb-2">
-        <span class="text-xs font-bold text-gray-800 text-center">Rendi</span>
-        <span class="text-[9px] text-gray-400 mt-0.5">Barber Man</span>
-      </button>
-    </div>
-  </div>
+    <label>Tanggal Booking</label>
+    <input type="date" id="tanggal" required>
 
-  <!-- SERVICE CATALOG (DYNAMICS BASED ON BARBER) -->
-  <div id="catalog-section" class="px-5 hidden">
-    <p class="text-xs text-gray-500 mb-3 font-semibold">Daftar Layanan <span id="selected-barber-name-label"></span>:</p>
-    <div class="space-y-2.5" id="services-list">
-      <!-- Services injected here by JS -->
-    </div>
-  </div>
+    <label>Pilih Jam</label>
+    <select id="jam" required>
+      <option value="12:00">12:00 WITA</option>
+      <option value="13:00">13:00 WITA</option>
+      <option value="14:00">14:00 WITA</option>
+      <option value="15:00">15:00 WITA</option>
+      <option value="16:00">16:00 WITA</option>
+      <option value="17:00">17:00 WITA</option>
+      <option value="18:00">18:00 WITA</option>
+      <option value="19:00">19:00 WITA</option>
+      <option value="20:00">20:00 WITA</option>
+      <option value="21:00">21:00 WITA</option>
+    </select>
 
-  <!-- STEP 2: PILIH TANGGAL & WAKTU -->
-  <div id="datetime-section" class="p-5 hidden">
-    <h2 class="text-sm font-extrabold text-gray-800 tracking-wide uppercase mb-3">2. Pilih Tanggal & Waktu</h2>
-    
-    <!-- Date Input -->
-    <div class="mb-4">
-      <label class="block text-xs text-gray-500 mb-1 font-semibold">Pilih Tanggal</label>
-      <input type="date" id="booking-date" onchange="onDateChanged()" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#FFCF40]">
-    </div>
+    <label>Catatan / Request Model (Opsional)</label>
+    <textarea id="catatan" rows="2" placeholder="Contoh: Low fade, samping tipis"></textarea>
 
-    <!-- Time Grid -->
-    <div>
-      <label class="block text-xs text-gray-500 mb-2 font-semibold">Pilih Jam (10.00 - 22.00 WIB)</label>
-      <div class="grid grid-cols-4 gap-2" id="time-grid">
-        <!-- Times injected by JS -->
-      </div>
-      <p class="text-[10px] text-gray-400 mt-2 italic">* Jam abu-abu berarti penuh/melewati batas tutup/melanggar aturan min 1 jam.</p>
-    </div>
-  </div>
+    <button type="submit" id="btnSubmit">Konfirmasi Booking</button>
+    <div id="statusMsg" class="status"></div>
+  </form>
+</div>
 
-  <!-- STEP 3: METODE PEMBAYARAN -->
-  <div id="payment-section" class="p-5 hidden">
-    <h2 class="text-sm font-extrabold text-gray-800 tracking-wide uppercase mb-3">3. Metode Pembayaran</h2>
-    <div class="grid grid-cols-2 gap-3 mb-4">
-      <button onclick="selectPayment('Tunai')" id="pay-Tunai" class="payment-card border-2 border-gray-100 p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-xs text-gray-700 hover:border-[#FFCF40] transition bg-white">
-        💰 Tunai di Kasir
-      </button>
-      <button onclick="selectPayment('QRIS')" id="pay-QRIS" class="payment-card border-2 border-gray-100 p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-xs text-gray-700 hover:border-[#FFCF40] transition bg-white">
-        📱 QRIS (Scan Code)
-      </button>
-    </div>
+<script>
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var btn = document.getElementById('btnSubmit');
+    var status = document.getElementById('statusMsg');
+    btn.disabled = true;
+    btn.innerText = 'Menyimpan booking...';
+    status.className = 'status';
 
-    <!-- QRIS Image Container -->
-    <div id="qris-container" class="hidden flex flex-col items-center bg-gray-50 p-4 rounded-2xl border border-gray-200 mb-4">
-      <p class="text-[11px] text-center text-gray-500 mb-2">Silakan scan kode QRIS S ONE di bawah ini:</p>
-      <img src="https://upld.zone.id/uploads/vxir5xiq/img-0642.webp" alt="S ONE QRIS" class="w-48 h-auto rounded-lg shadow border border-gray-200">
-    </div>
-  </div>
-
-  <!-- STEP 4: DATA IDENTITAS -->
-  <div id="customer-section" class="p-5 hidden">
-    <h2 class="text-sm font-extrabold text-gray-800 tracking-wide uppercase mb-3">4. Informasi Pelanggan</h2>
-    <div class="space-y-3">
-      <div>
-        <label class="block text-xs text-gray-500 mb-1 font-semibold">Nama Lengkap</label>
-        <input type="text" id="cust-name" placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#FFCF40]">
-      </div>
-      <div>
-        <label class="block text-xs text-gray-500 mb-1 font-semibold">Nomor WhatsApp</label>
-        <input type="tel" id="cust-wa" placeholder="Contoh: 0812345678" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#FFCF40]">
-      </div>
-    </div>
-  </div>
-
-  <!-- STICKY FOOTER CART & SUBMIT -->
-  <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-100 p-4 shadow-2xl flex items-center justify-between z-50">
-    <div>
-      <p class="text-[10px] text-gray-400 font-bold uppercase">Estimasi Total</p>
-      <p class="text-lg font-extrabold text-gray-900" id="cart-total">Rp 0</p>
-      <p class="text-[10px] text-gray-400" id="cart-duration">Durasi: 0 Jam</p>
-    </div>
-    <button onclick="submitBooking()" id="submit-btn" class="bg-gray-300 text-gray-500 font-bold px-6 py-3 rounded-xl text-sm transition-all duration-300 cursor-not-allowed" disabled>
-      Booking Sekarang
-    </button>
-  </div>
-
-  <!-- SUCCESS POPUP MODAL -->
-  <div id="success-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-6 hidden">
-    <div class="bg-white rounded-3xl w-full max-w-sm p-6 text-center shadow-2xl">
-      <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">✓</div>
-      <h3 class="text-lg font-extrabold text-gray-900">Booking Berhasil!</h3>
-      <p class="text-xs text-gray-500 mt-2">Data pesanan Anda telah tersimpan secara aman di database S ONE BARBERSHOP.</p>
-      <div class="my-4 p-3 bg-gray-50 rounded-xl text-left text-xs text-gray-600 space-y-1">
-        <p><strong>ID Booking:</strong> <span id="res-id" class="text-indigo-600 font-mono font-bold"></span></p>
-        <p><strong>Barber:</strong> <span id="res-barber"></span></p>
-        <p><strong>Waktu:</strong> <span id="res-time"></span></p>
-        <p><strong>Total:</strong> <span id="res-total"></span></p>
-        <p><strong>Metode Bayar:</strong> <span id="res-pay"></span></p>
-      </div>
-      <button onclick="location.reload()" class="w-full bg-[#FFCF40] text-gray-900 font-bold py-3 rounded-xl text-sm hover:opacity-90 transition">
-        Selesai & Muat Ulang
-      </button>
-    </div>
-  </div>
-
-  <!-- JAVASCRIPT LOGIC -->
-  <script>
-    // MASUKKAN URL GOOGLE APPS SCRIPT (WEB APP) ANDA DI SINI
-    const API_URL = "https://script.google.com/macros/s/AKfycbx1axB9SjxrTJ_SrBX9Z82bg1rh54MwIgt6QcoTCUkcxo0_ZMEnfDdwVQg-1TmMa1T4/exec";
-
-    const BARBERS = {
-      Chandra: [
-        { name: "Haircut", price: 70000, duration: 1 },
-        { name: "Hair wash + massage", price: 15000, duration: 1 },
-        { name: "Creambath", price: 150000, duration: 1 },
-        { name: "Chemical perming", price: 250000, duration: 2 },
-        { name: "Keratin treatment", price: 250000, duration: 3 },
-        { name: "Cornrow", price: 350000, duration: 5 }
-      ],
-      Vanusa: [
-        { name: "Haircut", price: 70000, duration: 1 },
-        { name: "Hair wash + massage", price: 15000, duration: 1 },
-        { name: "Creambath", price: 150000, duration: 1 }
-      ],
-      Rendi: [
-        { name: "Haircut", price: 70000, duration: 1 },
-        { name: "Hair wash + massage", price: 15000, duration: 1 },
-        { name: "Creambath", price: 150000, duration: 1 }
-      ]
+    var data = {
+      nama: document.getElementById('nama').value,
+      wa: document.getElementById('wa').value,
+      capster: document.getElementById('capster').value,
+      tanggal: document.getElementById('tanggal').value,
+      jam: document.getElementById('jam').value,
+      catatan: document.getElementById('catatan').value
     };
 
-    let selectedBarber = "";
-    let selectedServices = [];
-    let selectedDate = "";
-    let selectedTime = "";
-    let selectedPaymentMethod = "";
-    let databaseBookings = [];
-
-    // Fungsi membuat format tanggal YYYY-MM-DD secara konsisten di semua browser
-    function getTodayStr() {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const dd = String(today.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    // Fungsi menyetarakan semua jenis penulisan tanggal dari Google Sheets menjadi YYYY-MM-DD
-    function normalizeDate(dateInput) {
-      if (!dateInput) return "";
-      
-      const cleanInput = dateInput.toString().trim();
-      
-      if (/^\d{4}-\d{2}-\d{2}$/.test(cleanInput)) {
-        return cleanInput;
-      }
-      
-      const parsed = new Date(cleanInput);
-      if (!isNaN(parsed.getTime())) {
-        const yyyy = parsed.getFullYear();
-        const mm = String(parsed.getMonth() + 1).padStart(2, '0');
-        const dd = String(parsed.getDate()).padStart(2, '0');
-        return `${yyyy}-${mm}-${dd}`;
-      }
-      
-      const parts = cleanInput.split(/[\/\-\.]/);
-      if (parts.length === 3) {
-        if (parts[0].length === 4) {
-          return `${parts[0]}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`;
-        }
-        if (parts[2].length === 4) {
-          return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
-        }
-      }
-      return cleanInput;
-    }
-
-    // PERBAIKAN BUG NaN: Jika jam tidak valid, kembalikan null agar tidak memblokir semua slot
-    function parseHour(timeStr) {
-      if (!timeStr) return null;
-      const cleanStr = timeStr.toString().replace('.', ':').trim();
-      const parts = cleanStr.split(':');
-      const hour = parseInt(parts[0], 10);
-      return isNaN(hour) ? null : hour;
-    }
-
-    // PERBAIKAN SAFARI: Membuat objek Date lokal tanpa string ISO gabungan untuk kompatibilitas penuh iOS
-    function createLocalDate(dateStr, timeStr) {
-      const dateParts = dateStr.split('-');
-      const timeParts = timeStr.split(':');
-      
-      const year = parseInt(dateParts[0], 10);
-      const month = parseInt(dateParts[1], 10) - 1; 
-      const day = parseInt(dateParts[2], 10);
-      
-      const hour = parseInt(timeParts[0], 10);
-      const minute = parseInt(timeParts[1], 10);
-      
-      return new Date(year, month, day, hour, minute, 0);
-    }
-
-    window.onload = function() {
-      const localISOTime = getTodayStr();
-      document.getElementById('booking-date').min = localISOTime;
-      fetchBookings();
-    };
-
-    // Ambil Data dari Google Sheets
-    function fetchBookings() {
-      if(API_URL === "GANTI_DENGAN_URL_WEB_APP_ANDA") {
-        document.getElementById('schedule-today').innerText = "Belum terhubung ke API Google Sheets.";
-        return;
-      }
-      fetch(API_URL)
-        .then(res => res.json())
-        .then(data => {
-          databaseBookings = Array.isArray(data) ? data : [];
-          renderTodaySchedule();
-        })
-        .catch(err => {
-          console.error(err);
-          document.getElementById('schedule-today').innerText = "Belum ada antrean jadwal hari ini.";
-        });
-    }
-
-    // Tampilkan Jadwal Hari Ini
-    function renderTodaySchedule() {
-      const todayStr = getTodayStr(); 
-      
-      const todaysBookings = databaseBookings.filter(b => {
-        return normalizeDate(b.tanggal) === todayStr;
-      });
-
-      if (todaysBookings.length === 0) {
-        document.getElementById('schedule-today').innerHTML = `
-          <p class="text-green-600 font-semibold">🟢 Belum ada antrean booking hari ini.</p>
-          <p class="text-[10px] mt-0.5">Yuk, jadilah yang pertama melakukan booking!</p>
-        `;
-        return;
-      }
-
-      let html = `<div class="grid grid-cols-1 gap-1 text-left">`;
-      todaysBookings.forEach(b => {
-        html += `<div class="flex justify-between items-center bg-white p-2.5 rounded-xl border border-gray-100">
-          <span class="font-bold text-gray-700">${b.barber} (${b.nama})</span>
-          <span class="bg-[#FFCF40] text-gray-900 px-2 py-0.5 rounded text-[11px] font-mono font-bold">${b.waktuMulai} - ${b.waktuSelesai}</span>
-        </div>`;
-      });
-      html += `</div>`;
-      document.getElementById('schedule-today').innerHTML = html;
-    }
-
-    // Memilih Barber
-    function selectBarber(name) {
-      selectedBarber = name;
-      selectedServices = [];
-      selectedTime = "";
-      
-      document.querySelectorAll('.barber-card').forEach(card => {
-        card.classList.remove('border-[#FFCF40]', 'bg-amber-50/40');
-      });
-      document.getElementById(`btn-${name}`).classList.add('border-[#FFCF40]', 'bg-amber-50/40');
-
-      const container = document.getElementById('services-list');
-      container.innerHTML = "";
-      
-      BARBERS[name].forEach((service) => {
-        const priceFormatted = "Rp " + service.price.toLocaleString('id-ID');
-        container.innerHTML += `
-          <label class="flex items-center justify-between p-3.5 border border-gray-100 rounded-xl bg-gray-50 cursor-pointer hover:bg-white transition">
-            <div class="flex items-center gap-3">
-              <input type="checkbox" onchange="toggleService('${service.name}', ${service.price}, ${service.duration})" class="w-4 h-4 text-[#FFCF40] border-gray-300 focus:ring-[#FFCF40] rounded">
-              <div>
-                <p class="text-xs font-bold text-gray-800">${service.name}</p>
-                <p class="text-[10px] text-gray-400 mt-0.5">${service.duration} Jam Durasi</p>
-              </div>
-            </div>
-            <span class="text-xs font-extrabold text-gray-700">${priceFormatted}</span>
-          </label>
-        `;
-      });
-
-      document.getElementById('selected-barber-name-label').innerText = name;
-      document.getElementById('catalog-section').classList.remove('hidden');
-      
-      updateCart();
-    }
-
-    // Memasukkan Layanan ke Keranjang
-    function toggleService(name, price, duration) {
-      const idx = selectedServices.findIndex(s => s.name === name);
-      if (idx > -1) {
-        selectedServices.splice(idx, 1);
-      } else {
-        selectedServices.push({ name, price, duration });
-      }
-      updateCart();
-      if(selectedDate) generateTimeSlots(); 
-    }
-
-    // Update Keranjang
-    function updateCart() {
-      let total = 0;
-      let maxDuration = 0;
-      
-      selectedServices.forEach(s => {
-        total += s.price;
-        if(s.duration > maxDuration) {
-          maxDuration = s.duration; 
-        }
-      });
-
-      document.getElementById('cart-total').innerText = "Rp " + total.toLocaleString('id-ID');
-      document.getElementById('cart-duration').innerText = `Durasi: ${maxDuration} Jam`;
-
-      if (selectedServices.length > 0) {
-        document.getElementById('datetime-section').classList.remove('hidden');
-      } else {
-        document.getElementById('datetime-section').classList.add('hidden');
-        document.getElementById('payment-section').classList.add('hidden');
-        document.getElementById('customer-section').classList.add('hidden');
-      }
-      validateForm();
-    }
-
-    function onDateChanged() {
-      selectedDate = document.getElementById('booking-date').value;
-      if (selectedDate) {
-        generateTimeSlots();
-        document.getElementById('payment-section').classList.remove('hidden');
-        document.getElementById('customer-section').classList.remove('hidden');
-      }
-      validateForm();
-    }
-
-    function getCartMaxDuration() {
-      let max = 1;
-      selectedServices.forEach(s => {
-        if(s.duration > max) max = s.duration;
-      });
-      return max;
-    }
-
-    // Membangun Slot Jam yang Tersedia
-    function generateTimeSlots() {
-      const timeGrid = document.getElementById('time-grid');
-      timeGrid.innerHTML = "";
-      
-      const cartDuration = getCartMaxDuration();
-      const now = new Date();
-      
-      const targetDateNormalized = normalizeDate(selectedDate);
-      
-      const bookedOnDate = databaseBookings.filter(b => {
-        return normalizeDate(b.tanggal) === targetDateNormalized && b.barber === selectedBarber;
-      });
-
-      // Batasan kuota harian: Max 10 Booking per capster per hari
-      if (bookedOnDate.length >= 10) {
-        timeGrid.innerHTML = `<div class="col-span-4 text-xs font-bold text-red-500 text-center py-2">Kapasitas Barber Ini Penuh Hari Ini (Max 10)</div>`;
-        return;
-      }
-
-      for (let hour = 10; hour < 22; hour++) {
-        let isBooked = false;
-        const slotStart = hour;
-        const slotEnd = hour + cartDuration;
-        const timeString = `${String(hour).padStart(2, '0')}:00`;
-
-        // Aturan 1: Jam selesai melebihi jam operasional tutup (22:00)
-        if (slotEnd > 22) {
-          continue; 
-        }
-
-        // Aturan 2: Minimal booking 1 jam sebelum kedatangan (menggunakan fungsi Safari-safe)
-        const bookingDateTime = createLocalDate(selectedDate, timeString);
-        const differenceInMs = bookingDateTime - now;
-        if (differenceInMs < 3600000) { 
-          continue; 
-        }
-
-        // Aturan 3: Cek tabrakan jam
-        bookedOnDate.forEach(b => {
-          const bookedStart = parseHour(b.waktuMulai);
-          const bookedEnd = parseHour(b.waktuSelesai);
-          
-          // Lewati pencocokan baris jika data jam di sheet kosong atau tidak valid
-          if (bookedStart === null || bookedEnd === null) {
-            return;
-          }
-          
-          if (!(slotEnd <= bookedStart || slotStart >= bookedEnd)) {
-            isBooked = true;
-          }
-        });
-
-        const activeClass = selectedTime === timeString ? 'border-[#FFCF40] bg-[#FFCF40] text-gray-900 font-bold' : 'border-gray-100 bg-gray-50 text-gray-700 hover:border-gray-300';
-        
-        if (isBooked) {
-          timeGrid.innerHTML += `
-            <button class="py-3 border rounded-xl text-xs font-semibold bg-gray-100 text-gray-300 border-gray-100 cursor-not-allowed" disabled>
-              ${timeString}<br><span class="text-[9px]">Terisi</span>
-            </button>
-          `;
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerText = 'Konfirmasi Booking';
+        if (res.success) {
+          status.className = 'status success';
+          status.innerText = res.message;
+          document.getElementById('bookingForm').reset();
         } else {
-          timeGrid.innerHTML += `
-            <button onclick="selectTime('${timeString}')" class="py-3 border-2 rounded-xl text-xs font-semibold transition ${activeClass}">
-              ${timeString}
-            </button>
-          `;
+          status.className = 'status error';
+          status.innerText = res.message;
         }
-      }
-    }
-
-    function selectTime(timeStr) {
-      selectedTime = timeStr;
-      generateTimeSlots();
-      validateForm();
-    }
-
-    function selectPayment(method) {
-      selectedPaymentMethod = method;
-      document.querySelectorAll('.payment-card').forEach(card => {
-        card.classList.remove('border-[#FFCF40]', 'bg-amber-50/40');
-      });
-      document.getElementById(`pay-${method}`).classList.add('border-[#FFCF40]', 'bg-amber-50/40');
-
-      if (method === "QRIS") {
-        document.getElementById('qris-container').classList.remove('hidden');
-      } else {
-        document.getElementById('qris-container').classList.add('hidden');
-      }
-      validateForm();
-    }
-
-    function validateForm() {
-      const name = document.getElementById('cust-name').value;
-      const wa = document.getElementById('cust-wa').value;
-      const btn = document.getElementById('submit-btn');
-
-      if (selectedBarber && selectedServices.length > 0 && selectedDate && selectedTime && selectedPaymentMethod && name && wa) {
-        btn.disabled = false;
-        btn.classList.remove('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
-        btn.classList.add('bg-accent', 'text-gray-900');
-      } else {
-        btn.disabled = true;
-        btn.classList.add('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
-        btn.classList.remove('bg-accent', 'text-gray-900');
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('cust-name').addEventListener('input', validateForm);
-      document.getElementById('cust-wa').addEventListener('input', validateForm);
-    });
-
-    // PENGIRIMAN DATA INSTAN
-    function submitBooking() {
-      if(API_URL === "GANTI_DENGAN_URL_WEB_APP_ANDA") {
-        alert("Silakan masukkan URL Web App Google Apps Script Anda terlebih dahulu!");
-        return;
-      }
-
-      const name = document.getElementById('cust-name').value;
-      const wa = document.getElementById('cust-wa').value;
-      
-      const btn = document.getElementById('submit-btn');
-      btn.innerText = "Memproses...";
-      btn.disabled = true;
-
-      const startHour = parseInt(selectedTime.split(':')[0]);
-      const endHour = startHour + getCartMaxDuration();
-      const endTimeString = `${String(endHour).padStart(2, '0')}:00`;
-
-      const listServices = selectedServices.map(s => s.name).join(', ');
-      const totalHarga = selectedServices.reduce((sum, s) => sum + s.price, 0);
-
-      const formData = new URLSearchParams();
-      formData.append('nama', name);
-      formData.append('wa', wa);
-      formData.append('barber', selectedBarber);
-      formData.append('tanggal', selectedDate);
-      formData.append('waktuMulai', selectedTime);
-      formData.append('waktuSelesai', endTimeString);
-      formData.append('layanan', listServices);
-      formData.append('totalHarga', totalHarga);
-      formData.append('metodePembayaran', selectedPaymentMethod);
-
-      const generatedId = "S1B-" + Math.floor(Math.random() * 900000 + 100000);
-
-      fetch(API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: formData
       })
-      .then(() => {
-        document.getElementById('res-id').innerText = generatedId;
-        document.getElementById('res-barber').innerText = selectedBarber;
-        document.getElementById('res-time').innerText = `${selectedDate} (${selectedTime} - ${endTimeString} WIB)`;
-        document.getElementById('res-total').innerText = "Rp " + totalHarga.toLocaleString('id-ID');
-        document.getElementById('res-pay').innerText = selectedPaymentMethod;
-        
-        document.getElementById('success-modal').classList.remove('hidden');
-      })
-      .catch(err => {
-        alert("Koneksi gagal. Silakan periksa jaringan internet Anda.");
-        btn.innerText = "Booking Sekarang";
+      .withFailureHandler(function(err) {
         btn.disabled = false;
-        console.error(err);
-      });
-    }
-  </script>
+        btn.innerText = 'Konfirmasi Booking';
+        status.className = 'status error';
+        status.innerText = 'Gagal terhubung ke server.';
+      })
+      .submitBooking(data);
+  });
+</script>
+
 </body>
 </html>
+
